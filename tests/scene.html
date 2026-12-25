@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}canvas{width:640px;height:400px;display:block}</style><canvas></canvas><script type=module>
+import {Scene} from '../js/scene.js'; import {unpackHorizon} from '../js/horizon.js';
+try{ const s=new Scene(document.querySelector('canvas')); window.go=async(o)=>{ s.setHorizon(unpackHorizon(await(await fetch('../data/h/'+o.id+'.json')).json())); Object.assign(s.state,o); Object.assign(s.view,o.view); s.render(960,600);}; window.ready=1 }catch(e){ window.err=String(e.stack||e); window.ready=1 }
+</script>

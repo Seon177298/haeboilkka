@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>해보일까 - 해돋이와 노을이 보일 곳</title>
+<meta name="description" content="1월 1일 해돋이, 어디로 가야 보일까. 명소 33곳의 하늘을 51개 예보로 비교합니다.">
+<meta property="og:title" content="1월 1일, 해 보일까?">
+<meta property="og:description" content="명소 33곳의 하늘을 51개 예보로 비교합니다.">
+<meta property="og:image" content="https://seon177298.github.io/haeboilkka/og.jpg">
+<meta property="og:url" content="https://seon177298.github.io/haeboilkka/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="./">해보일까</a>
+  <nav role="tablist" aria-label="보기">
+    <button role="tab" data-tab="rise">해돋이</button><button role="tab" data-tab="set">노을</button>
+  </nav>
+</header>
+<main>
+  <section class="sheet" id="sheet">
+    <div class="big"><span id="mon"></span><b id="num"></b><span id="dow"></span></div>
+    <div class="best">
+      <h1 id="q"></h1>
+      <p class="pick" id="pick"></p>
+      <p id="a"></p>
+    </div>
+  </section>
+  <div class="dates" id="dates" role="group" aria-label="날짜"></div>
+  <section class="view" id="stage" aria-label="그 자리에서 볼 모습">
+    <div class="vh"><h2 id="place"></h2><p id="verdict"></p></div>
+    <div class="frame">
+      <canvas id="sky" tabindex="0" aria-label="하늘 그림. 화살표 키로 둘러볼 수 있습니다"></canvas>
+      <figure id="real" hidden><img id="photo" alt=""><figcaption id="credit"></figcaption></figure>
+      <p class="msg" id="msg" hidden></p>
+    </div>
+    <div class="time"><button id="play" aria-label="재생"></button><output id="clock"></output><input type="range" id="t" aria-label="시각"></div>
+    <div class="odds" id="odds" role="group" aria-label="예보 결과별 하늘"></div>
+    <div class="tools"><button id="zoom">해 확대</button><button id="face">처음 방향</button><button id="shot" aria-pressed="false">실제 사진</button><a id="road" target="_blank" rel="noopener">거리뷰</a><button id="save">그림 저장</button></div>
+  </section>
+  <section class="list">
+    <div class="lh"><h2 id="lh"></h2><button id="near" aria-pressed="false">가까운 순</button><button id="mine">지도에서 고르기</button></div>
+    <table><thead><tr><th>곳</th><th id="hs"></th><th class="tp">체감</th><th>또렷한 예보</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+</main>
+<footer>
+  <details>
+    <summary>계산 방법과 정확도</summary>
+    <p>유럽중기예보센터(ECMWF)는 시작 조건을 조금씩 바꿔 같은 날을 51번 예보합니다. 그 51개를 하나씩 보고 해가 보이는 예보가 몇 개인지 셉니다. 확률을 보증하는 숫자는 아닙니다.</p>
+    <p>수평선의 해는 머리 위가 아니라 수십 km 밖의 구름에 가려집니다. 그래서 명소 위가 아니라 해를 향한 시선이 구름 높이를 지나는 지점의 예보를 씁니다.</p>
+    <p>산에 가리는 시각은 고도 자료로 계산합니다. 건물, 나무, 200m 안쪽의 언덕은 이 계산에 들어 있지 않습니다. 그림에는 높이가 알려진 고층 건물만 나오고, 광안대교 상판과 케이블의 높이는 어림값입니다. 그림 속 구름의 양과 높이는 예보에서 왔지만 모양과 위치는 상상입니다.</p>
+    <p>2026년 9월 22일~12월 21일, 명소 10곳에서 당일 예보로 낸 판정을 위성이 관측한 햇빛과 비교했습니다. 해가 난 비율은 또렷 96%(421번 중 406번), 구름 사이 68%(150번 중 102번), 안 보임 35%(339번 중 117번)였습니다. 비교한 값은 일출 1~2시간 뒤의 햇빛입니다. 일출 순간의 정확도는 이보다 낮을 수 있고, 며칠 앞선 예보는 더 자주 빗나갑니다.</p>
+  </details>
+  <p>기상청의 공식 예보가 아닙니다. 산과 바다로 떠나기 전에 <a href="https://www.weather.go.kr/">기상청</a>의 예보와 특보를 확인하세요.</p>
+  <p id="made"></p>
+  <p>예보 <a href="https://open-meteo.com/">Open-Meteo</a>(CC BY 4.0), ECMWF. 위치와 건물 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자. 고도 <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>. <a href="https://github.com/Seon177298/haeboilkka">코드</a></p>
+</footer>
+<dialog id="dlg">
+  <form method="dialog"><h2>어디에 설까요?</h2><button>닫기</button></form>
+  <div id="map"></div>
+  <p id="dmsg"></p>
+  <div class="row"><button id="here">현재 위치</button><button id="go">여기서 보기</button></div>
+</dialog>
+</body>
+</html>

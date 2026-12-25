@@ -1,0 +1,13 @@
+{
+  "name": "hae-boilkka",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "spots": "node scripts/build-spots.mjs",
+    "skyline": "node scripts/build-skyline.mjs",
+    "forecast": "node scripts/build-forecast.mjs",
+    "test": "node --test"
+  }
+}
