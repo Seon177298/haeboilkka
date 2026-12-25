@@ -7,7 +7,6 @@
     "start": "node scripts/serve.mjs",
     "spots": "node scripts/build-spots.mjs",
     "skyline": "node scripts/build-skyline.mjs",
-    "forecast": "node scripts/build-forecast.mjs",
     "test": "node --test"
   }
 }

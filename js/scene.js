@@ -67,7 +67,7 @@ vec4 layer(float el,float az,float h,float cov,vec3 light,float scale,vec2 stret
   vec2 dq=vec2(sin(uSunAz),cos(uSunAz)); dq=mat2(ca,sa,-sa,ca)*dq*stretch*.012;
   float n=textureLod(uNoise,r,min(lod,3.5)).r*.8+textureLod(uNoise,r*4.3+.31,min(lod+2.,5.)).r*.2;
   float n2=textureLod(uNoise,r+dq,min(lod+.5,4.)).r*.8+.1;
-  // 해 둘레의 구름 양을 고른 예보 결과(보임·안 보임)에 맞춘다
+  // 해 둘레의 구름 양을 고른 하늘에 맞춘다
   float nr=smoothstep(.9925,.9992,mu); cov=uSunCover<0.?mix(cov,cov*(1.+uSunCover),nr):mix(cov,max(cov,h>9001.?cov:.97),nr*uSunCover);
   float th=1.-cov*1.02;
   float w=soft*(.35+.65*min(1.,cov*3.))+.02;
